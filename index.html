@@ -151,11 +151,11 @@ async function decryptExcelIfNeeded(buf, fileName){
     </div>
     <div class="login-field">
       <label>아이디</label>
-      <input type="text" id="loginId" placeholder="아이디를 입력하세요" onkeydown="if(event.key===&#39;Enter&#39;)document.getElementById(&#39;loginPw&#39;).focus()">
+      <input type="text" id="loginId" name="chadap-loginid" autocomplete="username" placeholder="아이디를 입력하세요" onkeydown="if(event.key===&#39;Enter&#39;)document.getElementById(&#39;loginPw&#39;).focus()">
     </div>
     <div class="login-field">
       <label>비밀번호</label>
-      <input type="password" id="loginPw" placeholder="비밀번호를 입력하세요" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()">
+      <input type="password" id="loginPw" name="chadap-pw-nosave" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="비밀번호를 입력하세요" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()">
     </div>
     <button class="login-btn" onclick="doLogin()">로그인</button>
     <div style="text-align:right;margin-top:14px;font-size:9px;letter-spacing:1px;color:rgba(242,240,234,.35);">차에 대한 모든 질문의 정답은 <b style="color:#E8402A;">차답</b></div>
@@ -2511,6 +2511,7 @@ async function doLogin() {
     }));
     sessionStorage.setItem('chadap_login_date', todayKey);
     localStorage.setItem('chadap_lastLoginId', id);
+    try { const _pw = document.getElementById('loginPw'); if(_pw) { _pw.value = ''; _pw.setAttribute('autocomplete','new-password'); } } catch(e){}
     localStorage.removeItem('chadap_login_user');
     localStorage.removeItem('chadap_login_date');
     localStorage.removeItem('chadap_session');
