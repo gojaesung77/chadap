@@ -870,7 +870,7 @@ async function decryptExcelIfNeeded(buf, fileName){
                 <span style="color:var(--red);margin-right:2px;">*</span>아이디
               </div>
               <div style="flex:1;padding:10px 16px;display:flex;align-items:center;gap:10px;">
-                <input type="text" id="uf_userid" placeholder="shl001" style="padding:9px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:13px;font-family:inherit;outline:none;width:220px;">
+                <input type="text" id="uf_userid" placeholder="cd0001" style="padding:9px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:13px;font-family:inherit;outline:none;width:220px;">
                 <span style="font-size:11px;color:var(--text3);">영문/숫자 조합, 4~20자</span>
                 <div id="useridPreview" style="font-size:11px;color:var(--green);"></div>
               </div>
@@ -2451,7 +2451,7 @@ let statusOptions = [
 let statusNextId = 7;
 let currentRole = 'admin';
 let currentUser = '관리자';
-let currentUserId = 'admin'; // 로그인 userid (예: admin, shl001) - 영업자별 설정 분리용
+let currentUserId = 'admin'; // 로그인 userid (예: admin, cd0001) - 영업자별 설정 분리용
 let currentCustomer = null;
 let customers = [];
 let loginRole = 'admin';
@@ -3419,7 +3419,7 @@ function exportDbFlowStats(){
   const ws2 = XLSX.utils.aoa_to_sheet(aoa2);
   ws2['!cols'] = [{wch:12},{wch:14},{wch:10},{wch:10},{wch:12},{wch:12},{wch:12},{wch:11},{wch:11},{wch:12}];
   XLSX.utils.book_append_sheet(wb, ws2, '건별상세');
-  XLSX.writeFile(wb, 'DB배분회수통계_'+label.replace(/\s+/g,'')+'.xlsx');
+  XLSX.writeFile(wb, 'chadap_DB배분회수통계_'+label.replace(/\s+/g,'')+'.xlsx');
 }
 function renderSourceCharts() {
   try {
@@ -4402,7 +4402,7 @@ function exportActivityExcel() {
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa1), '요약');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa2), '일자별상세');
-  XLSX.writeFile(wb, `영업자활동집계_${periodLabel}.xlsx`);
+  XLSX.writeFile(wb, `chadap_영업자활동집계_${periodLabel}.xlsx`);
 }
 async function changeCustomerMemoTag(newVal) {
   if(!currentCustomer) return;
@@ -7183,7 +7183,7 @@ function exportFundingExcel() {
   const blob = new Blob([bom+csv], {type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href=url;
-  a.download = 'TS_펀딩현황_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download = 'chadap_펀딩현황_'+new Date().toISOString().slice(0,10)+'.csv';
   a.click(); URL.revokeObjectURL(url);
   showGlobalToast(list.length+'건 엑셀 다운로드');
 }
@@ -7204,7 +7204,7 @@ function exportCustomerExcel() {
   const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href=url;
-  a.download = 'TS_'+tabName+'_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download = 'chadap_'+tabName+'_'+new Date().toISOString().slice(0,10)+'.csv';
   a.click(); URL.revokeObjectURL(url);
   showGlobalToast(list.length+'건 엑셀 다운로드');
 }
@@ -7234,7 +7234,7 @@ function exportReclaimExcel() {
   const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href=url;
-  a.download = 'TS_회수DB_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download = 'chadap_회수DB_'+new Date().toISOString().slice(0,10)+'.csv';
   a.click(); URL.revokeObjectURL(url);
   showGlobalToast(list.length+'건 엑셀 다운로드');
 }
@@ -8724,10 +8724,10 @@ function showUserForm(id) {
 }
 function autoFillUserId() {
   const maxId = staffList.reduce((max,u)=>{
-    const m = u.userid.match(/shl0*(\d+)/i);
+    const m = u.userid.match(/cd0*(\d+)/i);
     return m ? Math.max(max, parseInt(m[1])) : max;
   }, 0);
-  const next = 'shl' + String(maxId+1).padStart(3,'0');
+  const next = 'cd' + String(maxId+1).padStart(4,'0');
   document.getElementById('uf_userid').value = next;
   document.getElementById('useridPreview').textContent = '자동 부여: '+next;
   document.getElementById('useridPreview').style.color = 'var(--green)';
@@ -9898,7 +9898,7 @@ function exportDBStatsExcel() {
   const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href=url;
-  a.download = '차답_DB배분통계_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download = 'chadap_DB배분통계_'+new Date().toISOString().slice(0,10)+'.csv';
   a.click(); URL.revokeObjectURL(url);
   showGlobalToast('DB배분통계 엑셀 다운로드');
 }
@@ -11488,7 +11488,7 @@ function exportStockExcel(){
   rows.forEach(r=>aoa.push([r.vendor_name||'',(String(r.dealer||'').trim()||stkUpFor(r.vendor_type||stkTab,stkCanonVendor(r.vendor_name))?.dealer||''),r.pre_fin||'',r.car_name||'',r.fuel||'',r.opt||'',r.ext_color||'',r.int_color||'',r.price||'',r.discount||'',r.qty||1,r.asset_no||'',r.promo||'',r.fee||'',r.delivery||'',r.delivery_type||'',r.status||'']));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), '재고');
-  XLSX.writeFile(wb, '재고_'+stkToday()+'.xlsx');
+  XLSX.writeFile(wb, 'chadap_재고_'+stkToday()+'.xlsx');
 }
 
 function updateStockNavBadge(){
